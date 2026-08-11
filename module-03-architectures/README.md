@@ -29,4 +29,8 @@ python type1_reflex_agent.py
 ```
 
 ## Status
-⏳ Not yet executed against a live model — see repo root README for why. Each script is finalized and ready; `RESULTS.md` in this folder will hold the real captured output once run.
+✅ Executed against a live `qwen3:8b` model via Ollama — all 6 patterns ran
+end-to-end with zero code changes. Full captured output for each pattern
+is in `RESULTS.md`. Note: `type6_reflective_agent.py` makes 3 sequential
+model calls and took 2-4 minutes over the tunnel — budget accordingly if
+you're running this live or in CI.

@@ -38,4 +38,9 @@ python openai_agents_sdk_triage.py
 ```
 
 ## Status
-⏳ Not yet executed against a live model. `langgraph_draft_critique.py` should work as-is. `openai_agents_sdk_triage.py`'s exact provider-injection API should be double-checked against current SDK docs at execution time, since Anthropic and OpenAI SDK internals shift fast — flagged honestly rather than assumed correct.
+✅ Executed against a live `qwen3:8b` model via Ollama (see `RESULTS.md`).
+Both scripts ran with zero code changes. `openai_agents_sdk_triage.py`'s
+provider-injection pattern (`OpenAIChatCompletionsModel` + custom
+`AsyncOpenAI` client) was confirmed working with `openai-agents==0.20.0` —
+worth re-checking if you're on a much newer SDK version, since that's
+still the part most likely to drift.

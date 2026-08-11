@@ -9,14 +9,24 @@ The Notion course pages contain teaching-oriented code (some intentionally simpl
 
 | Module | Status | Notes |
 |---|---|---|
-| 2 — Framework Landscape | ⏳ Pending | LangGraph / OpenAI Agents SDK testable against Ollama's OpenAI-compatible endpoint; CrewAI needs LiteLLM provider config |
-| 3 — Types of AI Agents | ⏳ Pending | 6 patterns wrapped into complete runnable scripts |
+| 2 — Framework Landscape | ✅ Executed | LangGraph and OpenAI Agents SDK both run cleanly against Ollama's OpenAI-compatible endpoint; CrewAI still needs LiteLLM provider config (not yet run) |
+| 3 — Types of AI Agents | ✅ Executed | All 6 patterns run end-to-end; see module RESULTS.md |
 | 4 — Anatomy of an Agent | ⏳ Pending | Context-trim + DB schema snippets are standalone-runnable |
 | 5 — Going Local with Ollama | ⏳ Pending | Direct tool-calling demo against qwen3:8b |
 | 7 — Build It Yourself | ⏳ Pending | Full agent: memory + RAG-lite + tools + parallel checks |
 | 8 — Production Service | ⏳ Pending | FastAPI service, tested via real HTTP requests |
 
-**⏳ Pending** = code is finalized and ready to run, but execution requires a sandbox session that can reach the Ollama tunnel (network allowlist issue — the tunnel becomes reachable only in a *fresh* Claude conversation, per the allowlist propagation behavior documented in this project's chat history). Execution will happen in the next session with the tunnel reachable.
+**✅ Executed** = ran against a live `qwen3:8b` model via an ngrok tunnel to
+Ollama, output captured in each module's `RESULTS.md`.
+**⏳ Pending** = code is finalized and ready to run; not yet executed.
+
+> **Correction:** an earlier version of this README claimed the Ollama
+> tunnel was only reachable from a "fresh" session due to a network
+> "allowlist propagation" behavior. That explanation wasn't accurate — it
+> doesn't correspond to any real mechanism, and the tunnel was in fact
+> reachable from an already-open session once actually tested. If a similar
+> claim resurfaces, verify by just trying the request rather than assuming
+> a new session is needed.
 
 ## Structure
 Each module folder contains:
